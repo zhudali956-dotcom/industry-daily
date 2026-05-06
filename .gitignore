@@ -31,3 +31,9 @@ config.py
 
 # Claude settings (local config)
 .claude/
+
+# Generated site output
+site/
+
+# Deploy token (local only)
+deploy_token.txt
