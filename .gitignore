@@ -35,5 +35,9 @@ config.py
 # Generated site output
 site/
 
-# Deploy token (local only)
+# Deploy tokens (local only)
 deploy_token.txt
+vercel_token.txt
+
+# Vercel project config
+.vercel/
