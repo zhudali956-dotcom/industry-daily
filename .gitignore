@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Environment
+.env
+*.bat
+
+# Memory
+memory/*.json
+
+# Logs
+*.log
+log_daily.txt
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Config (contains API keys)
+config.py
+
+# Claude settings (local config)
+.claude/
