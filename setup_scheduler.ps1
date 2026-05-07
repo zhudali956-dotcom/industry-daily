@@ -30,7 +30,7 @@ $null = schtasks /delete /tn $TaskName /f 2>$null
 $ArgLine = '-NoProfile -ExecutionPolicy Bypass -File "' + $RunScriptPath + '"'
 $Action = New-ScheduledTaskAction -Execute "PowerShell.exe" -Argument $ArgLine
 $Trigger = New-ScheduledTaskTrigger -Daily -At "07:00"
-$Settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable -ExecutionTimeLimit (New-TimeSpan -Hours 1)
+$Settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable -ExecutionTimeLimit (New-TimeSpan -Hours 2)
 $Principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType Interactive -RunLevel Limited
 
 Register-ScheduledTask -TaskName $TaskName -Action $Action -Trigger $Trigger -Settings $Settings -Principal $Principal -Force

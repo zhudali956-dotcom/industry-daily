@@ -21,6 +21,17 @@ try {
     "  ✗ 运行失败: $_" | Out-File -Append $LogFile
 }
 
+# 生成并部署新闻站
+try {
+    "  [新闻站] 开始生成并部署..." | Out-File -Append $LogFile
+    python "$ScriptDir\deploy_news.py" 2>&1 | ForEach-Object {
+        "$_" | Out-File -Append $LogFile
+    }
+    "  [新闻站] ✓ 部署完成" | Out-File -Append $LogFile
+} catch {
+    "  [新闻站] ✗ 部署失败: $_" | Out-File -Append $LogFile
+}
+
 $Timestamp = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
 "[$Timestamp] 运行结束" | Out-File -Append $LogFile
 "---" | Out-File -Append $LogFile
