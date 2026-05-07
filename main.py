@@ -28,13 +28,14 @@ AGENT_REGISTRY = {
     "5": ("Agent⑤ 政策资本风向",       "agents.agent5_policy_capital"),
     "6": ("Agent⑥ 赚钱机会雷达",       "agents.agent6_money_radar"),
     "7": ("Agent⑦ 汇总交叉验证",       "agents.agent7_summarizer"),
+    "8": ("Agent⑧ 雄安新区雷达",       "agents.agent8_xiongan"),
 }
 
 # 预设模式
 PRESET_MODES = {
     "quick":   ["1"],                    # 仅AI科技
     "default": ["1", "2", "4", "6"],     # 科技+市场+出海+赚钱
-    "full":    ["1", "2", "3", "4", "5", "6", "7"],  # 全部
+    "full":    ["1", "2", "3", "4", "5", "6", "7", "8"],  # 全部
 }
 
 

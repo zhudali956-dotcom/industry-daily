@@ -38,6 +38,7 @@ site/
 # Deploy tokens (local only)
 deploy_token.txt
 vercel_token.txt
+netlify_token.txt
 
 # Vercel project config
 .vercel/

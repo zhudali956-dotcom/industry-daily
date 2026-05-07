@@ -16,6 +16,7 @@ import agents.agent3_traditional_industry as agent3
 import agents.agent4_indie_dev as agent4
 import agents.agent5_policy_capital as agent5
 import agents.agent6_money_radar as agent6
+import agents.agent8_xiongan as agent8
 
 SITE_DIR = os.path.join(os.path.dirname(__file__), "site")
 
@@ -26,6 +27,7 @@ INDUSTRIES = [
     {"id": "indie",    "name": "出海·全球化",    "short": "出海",  "color": "#7c3aed", "bg": "#f5f3ff", "module": agent4},
     {"id": "policy",   "name": "政策·资本风向",  "short": "政策",  "color": "#dc2626", "bg": "#fef2f2", "module": agent5},
     {"id": "money",    "name": "赚钱机会雷达",   "short": "商机",  "color": "#0891b2", "bg": "#ecfeff", "module": agent6},
+    {"id": "xiongan",  "name": "雄安新区",       "short": "雄安",  "color": "#e11d48", "bg": "#fff1f2", "module": agent8},
 ]
 
 

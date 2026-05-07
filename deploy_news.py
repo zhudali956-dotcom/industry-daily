@@ -1,9 +1,9 @@
-"""一键部署脚本 — 生成新闻站并推送到 Vercel
+"""一键部署脚本 — 生成新闻站并推送到 Netlify
 用法: python deploy_news.py [--agents ai,market,...]
 
 认证方式（按优先级）:
-  1. 环境变量 VERCEL_TOKEN
-  2. vercel_token.txt 文件（已 gitignore）
+  1. 环境变量 NETLIFY_AUTH_TOKEN
+  2. netlify_token.txt 文件（已 gitignore）
 """
 
 import os
@@ -14,21 +14,21 @@ from datetime import date
 
 BASE_DIR = os.path.dirname(__file__)
 SITE_DIR = os.path.join(BASE_DIR, "site")
-VERCEL_SCOPE = "zhudali956-dotcoms-projects"
-VERCEL_TOKEN_ENV = "VERCEL_TOKEN"
+NETLIFY_SITE_ID = "f6f680f3-ed4e-4add-91d0-d837c1a27fdd"
+NETLIFY_SITE_URL = "https://industry-daily.netlify.app"
 
 
 def get_token():
-    token = os.environ.get(VERCEL_TOKEN_ENV)
+    token = os.environ.get("NETLIFY_AUTH_TOKEN")
     if token:
         return token
-    token_file = os.path.join(BASE_DIR, "vercel_token.txt")
+    token_file = os.path.join(BASE_DIR, "netlify_token.txt")
     if os.path.exists(token_file):
         with open(token_file) as f:
             return f.read().strip()
-    print("✗ 未找到 Vercel Token！")
-    print(f"  方式1: set {VERCEL_TOKEN_ENV}=你的token")
-    print("  方式2: 在 vercel_token.txt 中写入 token")
+    print("✗ 未找到 Netlify Token！")
+    print("  方式1: set NETLIFY_AUTH_TOKEN=你的token")
+    print("  方式2: 在 netlify_token.txt 中写入 token")
     sys.exit(1)
 
 
@@ -47,7 +47,7 @@ def run(cmd, desc, cwd=None, fatal=True):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="一键部署行业新闻站到 Vercel")
+    parser = argparse.ArgumentParser(description="一键部署行业新闻站到 Netlify")
     parser.add_argument("--agents", type=str, default=None)
     args = parser.parse_args()
 
@@ -64,15 +64,16 @@ def main():
         cmd += f" --agents {args.agents}"
     run(cmd, "生成静态站点")
 
-    # Step 2: 部署到 Vercel
-    print(f"\n[部署] 推送到 Vercel...")
+    # Step 2: 部署到 Netlify
+    print(f"\n[部署] 推送到 Netlify...")
+    env = os.environ.copy()
+    env["NETLIFY_AUTH_TOKEN"] = token
     deploy_cmd = (
-        f"npx vercel --token {token} deploy --prod --yes "
-        f"--scope {VERCEL_SCOPE}"
+        f"npx netlify-cli deploy --prod --dir . --site {NETLIFY_SITE_ID}"
     )
-    result = run(deploy_cmd, "部署站点到 Vercel", cwd=SITE_DIR)
+    run(deploy_cmd, "部署站点到 Netlify", cwd=SITE_DIR)
 
-    # Step 3: 提交并推送代码到 GitHub（可选，不影响站点）
+    # Step 3: 提交并推送代码到 GitHub（可选）
     print("\n[代码] 推送主分支...")
     run("git add -A", "暂存代码变更")
     status = subprocess.run("git status --porcelain", shell=True,
@@ -93,7 +94,7 @@ def main():
         print("  （无代码变更，跳过）")
 
     print(f"\n✓ 部署完成！")
-    print(f"  访问地址: https://industry-daily.vercel.app/")
+    print(f"  访问地址: {NETLIFY_SITE_URL}")
 
 
 if __name__ == "__main__":
